@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plataforma de Soporte Técnico</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f4f7fb;color:#333;}
+
+header{background:#0f172a;color:white;padding:15px 40px;}
+.hero{background:#1e293b;color:white;text-align:center;padding:80px 20px;}
+section{padding:50px 80px;}
+.bg{background:#eaf1f8;}
+
+.formulario{
+max-width:420px;margin:auto;background:white;
+padding:30px;border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+.formulario input{
+width:100%;margin-bottom:15px;
+padding:12px;border-radius:8px;border:1px solid #ccc;
+}
+
+button{
+width:100%;padding:12px;border:none;border-radius:8px;
+background:#38bdf8;font-size:16px;cursor:pointer;
+}
+button:hover{background:#0ea5e9;}
+
+.hidden{display:none;}
+.ok{color:green;font-weight:bold;}
+.bad{color:red;font-weight:bold;}
+
+.videos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.video-card{
+background:white;padding:15px;border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);text-align:center;
+}
+.video-card img{width:100%;border-radius:10px;}
+.video-card a{
+display:inline-block;margin-top:10px;
+background:#0ea5e9;color:white;
+padding:8px 15px;border-radius:8px;text-decoration:none;
+}
+
+/* CERTIFICADO */
+#certificadoBox{
+margin-top:30px;
+background:white;
+border:10px solid #0f172a;
+padding:50px;
+border-radius:10px;
+text-align:center;
+position:relative;
+}
+
+#certificadoBox::before{
+content:"";
+position:absolute;
+top:15px;left:15px;right:15px;bottom:15px;
+border:3px solid #cfae70;
+}
+
+/* FIRMAS */
+.firmas{
+display:flex;
+justify-content:space-between;
+margin-top:60px;
+padding:0 60px;
+}
+
+.firma-box{
+width:260px;
+text-align:center;
+}
+
+.firma-digital{
+font-family:'Great Vibes', cursive;
+font-size:26px;
+}
+
+.linea{
+border-top:2px solid #333;
+margin-top:12px;   /* 👈 separación entre firma y línea */
+margin-bottom:6px;
+}
+
+.cargo{
+font-weight:600;
+font-size:14px;
+}
+
+/* IMPRIMIR */
+@media print{
+body *{visibility:hidden;}
+#certificado, #certificado *{visibility:visible;}
+#certificado{
+position:absolute;
+top:0;left:0;width:100%;
+}
+button{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🎓 Academia Soporte Técnico</h2>
+</header>
+
+<section class="hero">
+<h1>Capacitación en Soporte Técnico</h1>
+<p>Aprende • Evalúate • Certifícate</p>
+</section>
+
+<!-- REGISTRO -->
+<section id="registro" class="bg">
+<h2>📝 Registro del Estudiante</h2>
+<div class="formulario">
+<input id="nombre" placeholder="Nombre completo" required>
+<input placeholder="Edad">
+<input placeholder="Correo electrónico">
+<button onclick="iniciar()">Iniciar Capacitación</button>
+</div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="hidden">
+<h2>📹 Videos Educativos</h2>
+<div class="videos">
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/vQ7v-jAvLKI/hqdefault.jpg">
+<a href="https://youtu.be/vQ7v-jAvLKI" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/mO0IxF2HJnM/hqdefault.jpg">
+<a href="https://youtu.be/mO0IxF2HJnM" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/k92-aOVBw8M/hqdefault.jpg">
+<a href="https://youtu.be/k92-aOVBw8M" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/fuWyKQSg3J8/hqdefault.jpg">
+<a href="https://youtu.be/fuWyKQSg3J8" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/EdwDxBJtBwA/hqdefault.jpg">
+<a href="https://youtu.be/EdwDxBJtBwA" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/00rrCZJztzY/hqdefault.jpg">
+<a href="https://youtu.be/00rrCZJztzY" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/M5LuDeZGrLg/hqdefault.jpg">
+<a href="https://youtu.be/M5LuDeZGrLg" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/6o-2rsdV6ig/hqdefault.jpg">
+<a href="https://youtu.be/6o-2rsdV6ig" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/oWsc7fStdQI/hqdefault.jpg">
+<a href="https://youtu.be/oWsc7fStdQI" target="_blank">▶️ Ver video</a>
+</div>
+
+<!-- VIDEOS AGREGADOS -->
+<div class="video-card">
+<img src="https://img.youtube.com/vi/EC2m3xkgveY/hqdefault.jpg">
+<a href="https://www.youtube.com/live/EC2m3xkgveY" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/RSzFju8Ja_o/hqdefault.jpg">
+<a href="https://youtu.be/RSzFju8Ja_o" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/vFpWfde9QtY/hqdefault.jpg">
+<a href="https://youtu.be/vFpWfde9QtY" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/Gb3M2VkVibs/hqdefault.jpg">
+<a href="https://youtu.be/Gb3M2VkVibs" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/ntcPJugKJVo/hqdefault.jpg">
+<a href="https://youtu.be/ntcPJugKJVo" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://img.youtube.com/vi/l6piAIoo1mA/hqdefault.jpg">
+<a href="https://youtu.be/l6piAIoo1mA" target="_blank">▶️ Ver video</a>
+</div>
+
+<div class="video-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/75/YouTube_social_white_squircle_%282017%29.svg" style="height:140px">
+<a href="https://youtube.com/playlist?list=PL7OLV4XJfa14NlwnnEoVoBp9wD3JCO3MQ" target="_blank">
+▶️ Ver lista de reproducción
+</a>
+</div>
+
+</div>
+
+<br><br>
+<button onclick="mostrarEvaluaciones()" style="max-width:300px;margin:auto;">
+📝 Ir a Evaluaciones
+</button>
+</section>
+
+<!-- EVALUACIÓN -->
+<section id="evaluacion" class="bg hidden">
+<h2>📝 Evaluación</h2>
+
+<p>1. ¿Qué es el soporte técnico?</p>
+<label><input type="radio" name="p1" value="1"> Asistencia para resolver problemas tecnológicos</label><br>
+<label><input type="radio" name="p1" value="0"> Venta de equipos</label><br>
+<span id="r1"></span>
+
+<p>2. ¿Qué es el hardware?</p>
+<label><input type="radio" name="p2" value="1"> Partes físicas del equipo</label><br>
+<label><input type="radio" name="p2" value="0"> Programas</label><br>
+<span id="r2"></span>
+
+<p>3. ¿Qué es un virus informático?</p>
+<label><input type="radio" name="p3" value="1"> Software malicioso</label><br>
+<label><input type="radio" name="p3" value="0"> Programa legal</label><br>
+<span id="r3"></span>
+
+<p>4. ¿Qué es un software?</p>
+<label><input type="radio" name="p4" value="0"> Componentes físicos</label><br>
+<label><input type="radio" name="p4" value="1"> Programa y aplicaciones</label><br>
+<span id="r4"></span>
+
+<p>5. ¿Cuál de los siguientes es un sistema operativo?</p>
+<label><input type="radio" name="p5" value="0"> Word</label><br>
+<label><input type="radio" name="p5" value="0"> Excel</label><br>
+<label><input type="radio" name="p5" value="1"> Windows</label><br>
+<span id="r5"></span>
+
+<p>6. ¿Para qué sirve un antivirus?</p>
+<label><input type="radio" name="p6" value="0"> Para el internet</label><br>
+<label><input type="radio" name="p6" value="1"> Proteger contra virus y malware</label><br>
+<span id="r6"></span>
+
+<p>7. ¿Qué es un virus informático?</p>
+<label><input type="radio" name="p7" value="1"> Un software malicioso</label><br>
+<label><input type="radio" name="p7" value="0"> Un componente del sistema</label><br>
+<span id="r7"></span>
+
+<p>8. ¿Cuál es una buena práctica de seguridad informática?</p>
+<label><input type="radio" name="p8" value="0"> Descargar archivos desconocidos</label><br>
+<label><input type="radio" name="p8" value="1"> Usar contraseñas seguras</label><br>
+<span id="r8"></span>
+
+<p>9. ¿Qué significa hacer una copia de seguridad (backup)?</p>
+<label><input type="radio" name="p9" value="0"> Borrar archivos</label><br>
+<label><input type="radio" name="p9" value="0"> Programa y aplicaciones</label><br>
+<label><input type="radio" name="p9" value="1"> Guardar información importante</label><br>
+<span id="r9"></span>
+
+<p>10. ¿Qué es un periférico?</p>
+<label><input type="radio" name="p10" value="1"> Un dispositivo externo</label><br>
+<label><input type="radio" name="p10" value="0"> El sistema operativo</label><br>
+<label><input type="radio" name="p10" value="0"> Un programa</label><br>
+<span id="r10"></span>
+
+<br>
+<button onclick="calificar()">Finalizar evaluación</button>
+<h3 id="nota"></h3>
+</section>
+
+<!-- CERTIFICADO -->
+<section id="certificado" class="hidden">
+<h2>🎓 Certificado</h2>
+<div id="certificadoBox"></div>
+
+<button onclick="window.print()" style="max-width:300px;margin:auto;">
+🖨️ Imprimir Certificado
+</button>
+</section>
+
+<script>
+function iniciar(){
+document.getElementById("registro").style.display="none";
+document.getElementById("videos").classList.remove("hidden");
+}
+
+function mostrarEvaluaciones(){
+document.getElementById("videos").classList.add("hidden");
+document.getElementById("evaluacion").classList.remove("hidden");
+}
+
+function calificar(){
+let nota=0;
+let total=10;
+
+for(let i=1;i<=total;i++){
+let r=document.querySelector('input[name="p'+i+'"]:checked');
+let box=document.getElementById("r"+i);
+if(r && r.value=="1"){
+nota++; box.innerHTML=" ✔️ Correcto"; box.className="ok";
+}else{
+box.innerHTML=" ❌ Incorrecto"; box.className="bad";
+}
+}
+
+document.getElementById("nota").innerHTML="Nota final: "+nota+"/"+total;
+document.getElementById("certificado").classList.remove("hidden");
+
+document.getElementById("certificadoBox").innerHTML=`
+<h1>🎓 CERTIFICADO DE APROBACIÓN</h1>
+<p>Se certifica que</p>
+<h2>${document.getElementById("nombre").value}</h2>
+<p>ha aprobado la capacitación en</p>
+<h3>Soporte Técnico</h3>
+<p><strong>Calificación:</strong> ${nota}/${total}</p>
+<p>Fecha: ${new Date().toLocaleDateString()}</p>
+
+<div class="firmas">
+  <div class="firma-box">
+    <div class="firma-digital">Lcd. Otto Alcívar </div>
+    <div class="linea"></div>
+    <div class="cargo">Instructor</div>
+  </div>
+  <div class="firma-box">
+    <div class="firma-digital">Academia Soporte Técnico</div>
+    <div class="linea"></div>
+    <div class="cargo">Institución</div>
+  </div>
+</div>
+`;
+}
+</script>
+
+</body>
+</html>
